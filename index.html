@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Philippine Culture, Society & Politics</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+    /* ================= BODY & DARK MODE ================= */
+    body {
+        font-family: 'Merriweather', serif;
+        margin: 0;
+        background: linear-gradient(180deg, #d9c5a3 0%, #b89970 50%, #8c6748 100%);
+        transition: background 0.5s, color 0.5s;
+        color: #000;
+    }
+    body.dark-mode {
+        background: #2b2b2b;
+        color: #fff;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+        background: linear-gradient(90deg, #5a3920, #8c6748);
+        color: white;
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        transition: box-shadow 0.3s, padding 0.3s, background 0.5s;
+    }
+    header.scrolled { 
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); 
+        padding: 15px 40px; 
+    }
+    body.dark-mode header { 
+        background: #333; 
+    }
+
+    .logo-title { display: flex; 
+        align-items: center; 
+        gap: 15px; 
+    }
+    .logo-title img { 
+        height: 50px;
+         width: auto;
+         }
+    header h1 { 
+        margin: 0;
+        font-size: 26px; 
+        font-family: 'Rubik', sans-serif;
+     }
+    nav a { color: white; 
+        margin: 0 15px;
+         text-decoration: none; 
+         font-weight: bold; 
+         transition: color 0.5s; }
+    nav a:hover { text-decoration: underline; }
+    body.dark-mode nav a { color: #f1f1f1; }
+
+    /* Dark mode toggle button */
+/* Optional: style for the button */
+#darkModeToggle {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #5a3920;
+    color: white;
+    cursor: pointer;
+    z-index: 1001;
+    transition: 0.3s;
+}
+#darkModeToggle:hover { background: #8c6748; }
+
+    body.dark-mode #darkModeToggle { background: #191919; }
+
+    /* ================= HERO SLIDESHOW ================= */
+    .hero { position: relative; height: 300px; overflow: hidden; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; }
+    .slide { position: absolute; width: 100%; height: 100%; background-size: cover; background-position: center; opacity: 0; transition: opacity 0.6s ease;}
+    .slide.active { opacity: 1; }
+    .hero-text { position: relative; z-index: 2; text-align: center; }
+    .hero-text h2 { font-size: 45px; text-shadow: 2px 2px 5px black; margin: 0; font-family: 'Rubik', sans-serif; text-shadow: 1px 1px 1px #111; }
+    .hero-text p { font-size: 20px; text-shadow: 1px 1px 3px black; }
+
+    /* ================= CONTENT & QUICK FACTS ================= */
+    .content { padding: 40px 20px; text-align: center; font-weight: bold; text-shadow: 1px 1px 3px black; }
+    .facts { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin: 40px 20px; }
+    .fact-card { background: rgba(255,255,255,0.85); border-radius: 10px; padding: 20px; width: 250px; text-align: center; transition: transform 0.3s, background 0.5s; box-shadow:1px 1px 2px #000000; }
+    .fact-card:hover { transform: scale(1.05); }
+    body.dark-mode .fact-card { background: rgba(37, 37, 37, 0.85); }
+    .fact-card h4 { margin-top: 0; color: #5a3920; font-family: 'Rubik', sans-serif; }
+    .fact-card p { font-family: 'Merriweather', serif; color: #333; }
+    body.dark-mode .fact-card p { color: #ddd; }
+
+    /* ================= QUOTE ================= */
+    .quote-section { background: rgba(0,0,0,0.6); color: #fff; padding: 40px 20px; font-style: italic; text-align: center; font-size: 22px;  text-shadow: 1px 1px 1px #111; }
+
+    /* ================= HIGHLIGHTS BOXES ================= */
+    .highlights { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-bottom: 40px; }
+    .box { background-image: url("box2.jpg"); max-width: 100%; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.4); display: flex; gap: 15px; padding: 15px; align-items: flex-start; transition: transform 0.3s, background 0.5s; }
+    .box:hover { transform: scale(1.05); }
+    body.dark-mode .box { background: rgba(50,50,50,0.85); }
+
+    .box-content { width: 420px;
+         text-align: center; }
+    .box-content img { width: 100%; height: auto; border-radius: 10px; object-fit: cover; cursor: pointer; }
+    .box-content h3 { margin-top: 15px; font-size: 22px; color: #693f18; font-family: 'Rubik', sans-serif;  text-shadow: 1px 1px 1px #111;}
+     body.dark-mode .box { background: rgba(50,50,50,0.85); }
+    .box-content p { font-size: 16px; color: #ffffff; font-family: 'Merriweather', serif;  text-shadow: 1px 1px 1px #111;}
+    body.dark-mode .box-content p { color: #ddd;  text-shadow: 1px 1px 1px #111; }
+body.dark-mode .box-content h3 { color: #ddd;   text-shadow: 1px 1px 1px #111;}
+    /* ================= SIDEBAR ================= */
+    .info-sidebar {margin-top: 100px; width: 250px; background:var(#000000); padding: 20px; border-radius: 10px; text-align: center; overflow: hidden; transition: width 0.5s, padding 0.5s, background 0.5s; }
+    .info-sidebar.collapsed { width: 0; padding: 0; }
+    body.dark-mode .info-sidebar { background: rgba(50,50,50,0.85); }
+    .info-sidebar h4 { margin-top: 0; color: #ffffff; text-shadow: 1px 1px 1px #111; }
+
+    /* REACTIONS & COMMENTS */
+        .reaction-container { margin-top: 12px; }
+        .reaction-menu {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            background: rgba(255,255,255,0.7);
+            padding: 5px 10px;
+            border-radius: 30px;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.8);
+            transition: 0.2s ease;
+        }
+        .box-content:hover .reaction-menu {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+        .reaction-menu span { font-size: 24px; cursor: pointer; transition: 0.2s; }
+        .reaction-menu span:hover { transform: scale(1.3); }
+        .selected-reaction { margin-top: 5px; font-size: 22px; }
+        .comment-icon {
+            font-size: 30px; cursor: pointer; color: #FFD700;
+            margin-top: 10px; display: inline-block; transition: 0.2s;
+        }
+        .comment-icon:hover { transform: scale(1.2); }
+        .comment-box { display: none;
+             margin-top: 10px;
+            padding :10px; 
+          }
+        .comment-box textarea,
+        .comment-box input[type=email] {
+            width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; margin-bottom: 5px;
+        }
+        .comment-box button {
+            padding: 8px 15px;
+            background: #975a21;
+            border: none; border-radius: 5px; cursor: pointer;
+            color: #ffffff; font-weight: bold;
+        }
+         body.dark-mode .comment-box button { background: rgba(25, 22, 22, 0.85); }
+        .comment-box button:hover { transform: scale(1.05); }
+        .sidebar-toggle {
+            cursor: pointer;
+            display: block;
+            margin: 10px auto;
+            color: #ffffff;
+            font-weight: bold;
+            background: #975a21;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+        }
+ body.dark-mode .sidebar-toggle { background: rgba(21, 18, 18, 0.85); }
+  body.dark-mode .fact-card h4 { color: rgba(255, 255, 255, 0.85); }
+    /* ================= GALLERY ================= */
+    .gallery { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; padding: 20px; }
+    .gallery img { width: 200px; height: 130px; object-fit: cover; border-radius: 10px; transition: 0.3s; cursor: pointer; }
+    .gallery img:hover { transform: scale(1.05); }
+
+    /* ================= CTA BUTTONS ================= */
+    .cta-buttons { text-align: center; margin: 30px 0; }
+    .cta-buttons button { background: #5a3920; color: white; border: none; border-radius: 8px; padding: 12px 20px; margin: 5px; cursor: pointer; font-size: 16px; font-family: 'Rubik', sans-serif; transition: 0.3s; }
+    .cta-buttons button:hover { background: #8c6748; transform: scale(1.05); }
+    body.dark-mode .cta-buttons button { background: #333; color: #fff; box-shadow:1px 1px 2px #000;}
+    body.dark-mode .cta-buttons button:hover { background: #555; }
+
+    /* ================= FOOTER ================= */
+   footer { background: linear-gradient(90deg, #6c4e36 100%); color: white; text-align: center; padding: 20px; margin-top: 40px; transition: background 0.5s; }
+ 
+    body.dark-mode footer { background: #333; }
+
+  /* =====================================================
+   TOP BUTTON
+===================================================== */
+#topBtn {
+    display: none;
+    position: fixed;
+    right: 20px;
+    bottom: 30px;
+    background: #ffcc00;
+    color: black;
+    border: none;
+    padding: 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    transition: 0.3s;
+    z-index: 999;
+}
+
+#topBtn:hover {
+    transform: scale(1.1);
+}
+
+
+    /* ================= SCROLL ANIMATION ================= */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+        .highlights, .facts, .gallery { flex-direction: column; align-items: center; }
+        .box { flex-direction: column; }
+        .box-content { width: 100%; }
+        .info-sidebar { width: 100%; }
+    }
+    @media (max-width: 500px) {
+    .hero { height: 200px; }
+    .hero-text h2 { font-size: 28px; }
+    .hero-text p { font-size: 16px; }
+    .box-content { padding: 10px; }
+    .cta-buttons button { font-size: 14px; padding: 10px 15px; }
+    #darkModeBtn, #topBtn { padding: 8px 12px; font-size: 14px; }
+}
+
+
+    /* =====================================================
+   DARK MODE
+===================================================== */
+.dark-mode {
+    background: linear-gradient(180deg, #1a1a1a, #222, #111);
+    color: white;
+}
+
+.dark-mode header {
+    background: linear-gradient(90deg, #222, #444);
+}
+
+.dark-mode footer {
+    background: linear-gradient(90deg, #222, #444);
+}
+
+.dark-mode .member {
+    background: rgba(40,40,40,0.9);
+    color: white;
+}
+
+.dark-mode .pmv-box {
+    background: rgba(60,60,60,0.5);
+    color: white;
+}
+
+/* =====================================================
+   DARK MODE BUTTON (FLOATING)
+===================================================== */
+#darkModeBtn {
+    position: fixed;
+    right: 20px;
+    bottom: 90px;
+    background: #ffcc00;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: 0.3s;
+    z-index: 999;
+}
+
+#darkModeBtn:hover {
+    transform: scale(1.08);
+}
+</style>
+</head>
+<body>
+
+<!-- DARK MODE BUTTON -->
+<button id="darkModeBtn">🌙 Dark Mode</button>
+
+<!-- TOP BUTTON -->
+<button id="topBtn">↑</button>
+
+<header>
+ <div class="logo-title">
+    <img src="logo.png" alt="Logo">
+    <h1>Culture, Society, and Politics of the Philippines</h1>
+</div>
+<nav>
+    <a href="index.html" style="text-decoration: underline;">Home</a>
+    <a href="about.html">About</a>
+    <a href="culture.html">Culture</a>
+    <a href="society.html">Society</a>
+    <a href="politics.html">Politics</a>
+    <a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<!-- HERO SLIDESHOW -->
+<div class="hero">
+    <div class="slide active" style="background-image: url('pilipinas.jpg');"></div>
+    <div class="slide" style="background-image: url('jeep.jpg');"></div>
+    <div class="slide" style="background-image: url('BUIL.jpg');"></div>
+    <div class="slide" style="background-image: url('POL.jpg');"></div>
+    <div class="hero-text">
+        <h2>Discover the Origins of the Philippines</h2>
+        <p>Explore the culture, society, and politics more deeply than ever before!</p>
+    </div>
+</div>
+
+<div class="content fade-in">
+    <h2 style="color: #ffffff;">Welcome to Our Website</h2>
+    <p style="color: #ffffff;">Learn, explore, and celebrate the rich heritage and vibrant society of the Philippines.</p>
+</div>
+
+<div class="facts fade-in">
+    <div class="fact-card">
+        <h4>History</h4>
+        <p>From ancient times to the present, the Philippines is full of stories.</p>
+    </div>
+    <div class="fact-card">
+        <h4>Culture</h4>
+        <p>Arts, music, dance, and traditions that define the identity of the nation.</p>
+    </div>
+    <div class="fact-card">
+        <h4>Society</h4>
+        <p>Community life and practices that reflect Filipino values and behavior.</p>
+    </div>
+</div>
+
+<div class="quote-section fade-in">
+    "The culture of a nation reflects its heart and soul."
+</div><br>
+<br>
+
+<div class="highlights fade-in">
+<div class="highlights">
+
+    <!-- BOX 1: Culture -->
+    <div class="box">
+        <div class="box-content">
+            <img src="Culture collage.png" alt="Culture" style="box-shadow: #000 1px 5px 5px;">
+            <h3>Culture</h3>
+            <p>Experience the arts, heritage, and traditions of the Filipino people.</p>
+            <div class="reaction-container">
+                <div class="reaction-menu">
+                    <span onclick="setReaction(this, '👍')">👍</span>
+                    <span onclick="setReaction(this, '❤️')">❤️</span>
+                    <span onclick="setReaction(this, '😮')">😮</span>
+                    <span onclick="setReaction(this, '😢')">😢</span>
+                    <span onclick="setReaction(this, '😡')">😡</span>
+                </div>
+                <div class="selected-reaction"></div>
+            </div>
+            <span class="comment-icon" onclick="toggleComment(this)">🗨️</span>
+            <div class="comment-box">
+                 <form id="commentForm" action="https://formspree.io/f/mzzlkjyl" method="POST">
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <textarea name="message" placeholder="Write your comment..." required></textarea>
+                    <button type="submit">Send</button>
+                </form>
+            </div>
+            <button class="sidebar-toggle" onclick="toggleSidebar(this)">Toggle Info</button>
+        </div>
+        <div class="info-sidebar collapsed">
+            <h4>A vibrant mix of traditions, art, music, and festivals that reflect Filipino identity and creativity.</h4>
+        
+        </div>
+    </div>
+
+    <!-- BOX 2: Society -->
+    <div class="box">
+        <div class="box-content">
+            <img src="Society collage.png" alt="Society" style="box-shadow: #000 1px 5px 5px;">
+            <h3>Society</h3>
+            <p>Learn about communities, lifestyles, and values.</p>
+            <div class="reaction-container">
+                <div class="reaction-menu">
+                    <span onclick="setReaction(this, '👍')">👍</span>
+                    <span onclick="setReaction(this, '❤️')">❤️</span>
+                    <span onclick="setReaction(this, '😮')">😮</span>
+                    <span onclick="setReaction(this, '😢')">😢</span>
+                    <span onclick="setReaction(this, '😡')">😡</span>
+                </div>
+                <div class="selected-reaction"></div>
+            </div>
+            <span class="comment-icon" onclick="toggleComment(this)">🗨️</span>
+            <div class="comment-box">
+       <form id="commentForm" action="https://formspree.io/f/mzzlkjyl" method="POST">
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <textarea name="message" placeholder="Write your comment..." required></textarea>
+                    <button type="submit">Send</button>
+                </form>
+            </div>
+            <button class="sidebar-toggle" onclick="toggleSidebar(this)">Toggle Info</button>
+        </div>
+        <div class="info-sidebar collapsed">
+            <h4>Community-centered life guided by family values, hospitality, and local customs.</h4>
+            
+            
+        </div>
+    </div>
+
+    <!-- BOX 3: Politics -->
+    <div class="box">
+        <div class="box-content">
+            <img src="Politics collage.png" alt="Politics" style="box-shadow: #000 1px 5px 5px;">
+            <h3>Politics</h3>
+            <p>Understand governance, history, and civic life.</p>
+            <div class="reaction-container">
+                <div class="reaction-menu">
+                    <span onclick="setReaction(this, '👍')">👍</span>
+                    <span onclick="setReaction(this, '❤️')">❤️</span>
+                    <span onclick="setReaction(this, '😮')">😮</span>
+                    <span onclick="setReaction(this, '😢')">😢</span>
+                    <span onclick="setReaction(this, '😡')">😡</span>
+                </div>
+                <div class="selected-reaction"></div>
+            </div>
+            <span class="comment-icon" onclick="toggleComment(this)">🗨️</span>
+            <div class="comment-box">
+             <form id="commentForm" action="https://formspree.io/f/mzzlkjyl" method="POST">
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <textarea name="message" placeholder="Write your comment..." required></textarea>
+                    <button type="submit">Send</button>
+                </form>
+            </div>
+            <button class="sidebar-toggle" onclick="toggleSidebar(this)">Toggle Info</button>
+        </div>
+        <div class="info-sidebar collapsed">
+            <h4>A democratic system with active citizen participation, shaped by history and governance.</h4>
+            
+        </div>
+    </div>
+</div>
+
+<div class="cta-buttons fade-in">
+    <button onclick="location.href='culture.html'">Explore Culture</button>
+    <button onclick="location.href='society.html'">Learn About Society</button>
+    <button onclick="location.href='politics.html'">Understand Politics</button>
+</div>
+</div>
+<footer> © 2025 | SULYAP |</footer>
+
+<script>
+/* ================= HERO SLIDESHOW ================= */
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+setInterval(() => {
+    slides[currentSlide].classList.remove("active");
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add("active");
+}, 5000);
+
+/* ================= REACTIONS ================= */
+function setReaction(element, emoji) {
+    const container = element.closest(".reaction-container");
+    container.querySelector(".selected-reaction").textContent = emoji;
+}
+
+/* ================= COMMENT TOGGLE ================= */
+function toggleComment(icon) {
+    const box = icon.nextElementSibling;
+    box.style.display = (box.style.display === "block") ? "none" : "block";
+}
+
+/* ================= SIDEBAR TOGGLE ================= */
+function toggleSidebar(btn) {
+    const sidebar = btn.closest(".box").querySelector(".info-sidebar");
+    sidebar.classList.toggle("collapsed");
+}
+
+/* ================= COMMENT FORM ================= */
+document.querySelectorAll(".comment-form").forEach(form => {
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        const email = form.querySelector("input[name=email]").value;
+        const message = form.querySelector("textarea[name=message]").value;
+        const displayDiv = form.nextElementSibling;
+
+        const newComment = document.createElement("div");
+        newComment.style.background = "rgba(255,255,0,0.2)";
+        newComment.style.padding = "5px 10px";
+        newComment.style.marginTop = "5px";
+        newComment.style.borderRadius = "5px";
+        newComment.innerHTML = `<strong>${email}</strong>: ${message}`;
+        displayDiv.appendChild(newComment);
+
+        fetch("https://formspree.io/f/mldavkpv", {
+            method: "POST",
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, message })
+        }).then(() => form.reset()).catch(() => alert("Error sending comment!"));
+    });
+});
+
+/* ================= HEADER SCROLL EFFECT ================= */
+const backToTop = document.getElementById("backToTop");
+window.addEventListener("scroll", () => {
+    const header = document.querySelector("header");
+    if (window.scrollY > 10) header.classList.add("scrolled");
+    else header.classList.remove("scrolled");
+
+    backToTop.style.display = window.scrollY > 300 ? "block" : "none";
+});
+
+/* ================= WELCOME VOICE ================= */
+let played = false;
+window.addEventListener('click', () => {
+    if (!played) {
+        setTimeout(() => {
+            const msg = new SpeechSynthesisUtterance(
+                "A warm welcome! Discover the heritage, traditions, and culture of the Philippines."
+            );
+            msg.lang = "en-US";
+            speechSynthesis.speak(msg);
+        }, 300);
+        played = true;
+    }
+});
+
+/* =====================================================
+   DARK MODE SCRIPT
+===================================================== */
+const darkBtn = document.getElementById("darkModeBtn");
+
+darkBtn.addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+
+    // CHANGE BUTTON TEXT
+    if (document.body.classList.contains("dark-mode")) {
+        darkBtn.textContent = "☀ Light Mode";
+    } else {
+        darkBtn.textContent = "🌙 Dark Mode";
+    }
+});
+
+/* =====================================================
+   TOP BUTTON SCRIPT
+===================================================== */
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 300) {
+        topBtn.style.display = "block";rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+    } else {
+        topBtn.style.display = "none";
+    }
+});
+
+topBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* ================= SCROLL ANIMATION ================= */
+const faders = document.querySelectorAll(".fade-in");
+const appearOnScroll = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+    });
+}, { threshold: 0.3 });
+faders.forEach(fader => appearOnScroll.observe(fader));
+</script>
+
+
+</body>
+</html>
